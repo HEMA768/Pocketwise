@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings | PocketWise – Student Saving Wallet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="pw-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="pw-topbar"></header>
+      <main class="page-content stack-lg">
+        <section class="grid-2 anim-in">
+          <!-- Student Profile & Preferences -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Student Profile</h3>
+                <p class="card-subtitle">Personalize your PocketWise wallet experience</p>
+              </div>
+            </div>
+            <form id="settings-profile-form" class="stack-md" novalidate>
+              <div class="form-group" id="set-name-group">
+                <label class="form-label" for="set-name">Student Name</label>
+                <input type="text" id="set-name" class="form-control" placeholder="Enter your full name" />
+                <span class="form-error">Student name cannot be empty.</span>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="set-pocket">Monthly Pocket Money (₹)</label>
+                  <div class="input-with-prefix">
+                    <span class="input-prefix">₹</span>
+                    <input type="number" id="set-pocket" class="form-control tabular" min="0" step="100" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="set-budget">Monthly Budget Cap (₹)</label>
+                  <div class="input-with-prefix">
+                    <span class="input-prefix">₹</span>
+                    <input type="number" id="set-budget" class="form-control tabular" min="0" step="100" />
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="set-low-bal">Low Balance Alert Threshold (₹)</label>
+                <div class="input-with-prefix">
+                  <span class="input-prefix">₹</span>
+                  <input type="number" id="set-low-bal" class="form-control tabular" min="0" step="50" />
+                </div>
+                <span class="form-hint">Smart Alert warns you whenever wallet balance drops below this amount.</span>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Profile Settings</button>
+            </form>
+          </div>
+
+          <!-- Appearance & Backup -->
+          <div class="card stack-md">
+            <div class="card-header" style="margin-bottom:0;">
+              <div>
+                <h3 class="card-title">Appearance & Backup</h3>
+                <p class="card-subtitle">Theme preferences and local JSON backup</p>
+              </div>
+            </div>
+            <div>
+              <div class="setting-row">
+                <div>
+                  <h4>Dark Mode</h4>
+                  <p>Switch between crisp Light and comfortable Dark themes</p>
+                </div>
+                <label class="switch" aria-label="Toggle dark mode">
+                  <input type="checkbox" id="set-dark-toggle" />
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <h4>Export Backup (JSON)</h4>
+                  <p>Download all your transactions, goals and settings</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-export-json">Export JSON</button>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <h4>Import Backup (JSON)</h4>
+                  <p>Restore previously exported PocketWise data</p>
+                </div>
+                <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                  Import JSON
+                  <input type="file" id="input-import-json" accept="application/json" style="display:none;" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Data Management -->
+        <section class="card anim-in delay-1">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Data Management</h3>
+              <p class="card-subtitle">Manage demonstration sample records or reset your entire wallet</p>
+            </div>
+            <span class="badge badge-blue" id="set-sample-badge">0 sample records</span>
+          </div>
+
+          <div>
+            <div class="setting-row">
+              <div>
+                <h4>Clear Sample Data</h4>
+                <p>Removes preloaded demo transactions, goals and piggy entries while keeping anything you added yourself.</p>
+              </div>
+              <button type="button" class="btn btn-soft-purple btn-sm" id="btn-clear-sample">Clear Sample Data</button>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <h4>Restore Sample Data</h4>
+                <p>Load realistic college student sample data again to explore all charts and features.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-load-sample">Load Sample Data</button>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <h4 class="text-danger">Reset All Data</h4>
+                <p>Permanently clears all transactions, goals, piggy bank balance and challenge progress from Local Storage.</p>
+              </div>
+              <button type="button" class="btn btn-danger btn-sm" id="btn-reset-all">Reset All Data</button>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="app-footer" id="pw-footer"></footer>
+    </div>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

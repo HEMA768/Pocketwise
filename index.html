@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PocketWise – Student Saving Wallet | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="pw-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="pw-topbar"></header>
+      <main class="page-content stack-lg" id="dashboard-root">
+        <!-- Welcome Banner -->
+        <section class="hero-banner anim-in">
+          <div>
+            <h2 id="dash-greeting">Welcome back!</h2>
+            <p id="dash-summary-line">Track your pocket money, control spending and hit your savings goals.</p>
+          </div>
+          <div class="quick-actions">
+            <a href="add-income.html" class="btn btn-success btn-sm" id="btn-quick-income">+ Add Money</a>
+            <a href="expenses.html?add=1" class="btn btn-primary btn-sm">+ Log Expense</a>
+            <a href="wallet.html#need-want" class="btn btn-secondary btn-sm">Need or Want?</a>
+          </div>
+        </section>
+
+        <!-- Smart Alerts Banner Container -->
+        <div id="dash-alerts" class="stack-sm"></div>
+
+        <!-- 5 Key Metrics -->
+        <section class="grid-kpi-5 anim-in delay-1">
+          <div class="kpi-card" style="--kpi-accent: var(--grad-wallet);">
+            <div class="kpi-top">
+              <span class="kpi-label">Wallet Balance</span>
+              <div class="kpi-icon purple" id="ico-balance"></div>
+            </div>
+            <div class="kpi-value tabular" id="kpi-balance">₹0</div>
+            <div class="kpi-meta" id="kpi-balance-meta">Available to spend or save</div>
+          </div>
+
+          <div class="kpi-card" style="--kpi-accent: var(--grad-income);">
+            <div class="kpi-top">
+              <span class="kpi-label">Total Income</span>
+              <div class="kpi-icon green" id="ico-income"></div>
+            </div>
+            <div class="kpi-value tabular" id="kpi-income">₹0</div>
+            <div class="kpi-meta" id="kpi-income-meta">This month: ₹0</div>
+          </div>
+
+          <div class="kpi-card" style="--kpi-accent: var(--grad-expense);">
+            <div class="kpi-top">
+              <span class="kpi-label">Total Expenses</span>
+              <div class="kpi-icon rose" id="ico-expense"></div>
+            </div>
+            <div class="kpi-value tabular" id="kpi-expense">₹0</div>
+            <div class="kpi-meta" id="kpi-expense-meta">This month: ₹0</div>
+          </div>
+
+          <div class="kpi-card" style="--kpi-accent: var(--grad-savings);">
+            <div class="kpi-top">
+              <span class="kpi-label">Total Savings</span>
+              <div class="kpi-icon blue" id="ico-savings"></div>
+            </div>
+            <div class="kpi-value tabular" id="kpi-savings">₹0</div>
+            <div class="kpi-meta" id="kpi-savings-meta">Goals + Piggy + Challenges</div>
+          </div>
+
+          <div class="kpi-card" style="--kpi-accent: linear-gradient(135deg, #7c3aed, #10b981);">
+            <div class="kpi-top">
+              <span class="kpi-label">Remaining Budget</span>
+              <div class="kpi-icon amber" id="ico-budget"></div>
+            </div>
+            <div class="kpi-value tabular" id="kpi-budget">₹0</div>
+            <div class="kpi-meta" id="kpi-budget-meta">Daily allowance: ₹0</div>
+          </div>
+        </section>
+
+        <!-- Main Grid: Spending Chart & Budget Progress / Wallet Card -->
+        <section class="grid-main-side anim-in delay-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Monthly Spending Breakdown</h3>
+                <p class="card-subtitle">Where your pocket money went this month</p>
+              </div>
+              <a href="analytics.html" class="card-link">Full Report →</a>
+            </div>
+            <div class="chart-box sm">
+              <canvas id="dash-category-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="stack-md">
+            <div class="wallet-card" id="dash-wallet-card">
+              <div class="wallet-card-top">
+                <div class="wallet-chip"></div>
+                <span class="wallet-badge">PocketWise Student</span>
+              </div>
+              <div class="wallet-balance-block">
+                <div class="wallet-balance-label">Available Wallet Balance</div>
+                <div class="wallet-balance-amount tabular" id="card-balance">₹0</div>
+              </div>
+              <div class="wallet-card-bottom">
+                <div>
+                  <div class="wallet-holder-label">Wallet Holder</div>
+                  <div class="wallet-holder-name" id="card-holder">Student</div>
+                </div>
+                <div class="wallet-number">•••• •••• •••• 2026</div>
+              </div>
+            </div>
+
+            <div class="card" style="padding:18px 20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span style="font-size:0.86rem;font-weight:700;">Monthly Budget Usage</span>
+                <span class="badge badge-purple" id="dash-budget-pct">0%</span>
+              </div>
+              <div class="progress-track lg">
+                <div class="progress-fill purple shimmer" id="dash-budget-bar" style="width:0%;"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-muted);margin-top:8px;">
+                <span id="dash-budget-spent">Spent: ₹0</span>
+                <span id="dash-budget-limit">Limit: ₹0</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Grid: Recent Transactions & Active Savings Goals -->
+        <section class="grid-main-side anim-in delay-3">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Recent Transactions</h3>
+                <p class="card-subtitle">Latest pocket money credits and daily expenses</p>
+              </div>
+              <a href="expenses.html" class="card-link">View All →</a>
+            </div>
+            <div class="tx-list" id="dash-recent-tx"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Savings Goals</h3>
+                <p class="card-subtitle">Track progress toward what you want</p>
+              </div>
+              <a href="goals.html" class="card-link">Manage →</a>
+            </div>
+            <div class="stack-md" id="dash-goals-list"></div>
+          </div>
+        </section>
+      </main>
+      <footer class="app-footer" id="pw-footer"></footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

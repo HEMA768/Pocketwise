@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savings Challenges | PocketWise – Student Saving Wallet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="pw-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="pw-topbar"></header>
+      <main class="page-content stack-lg">
+        <!-- Challenge Stats -->
+        <section class="grid-kpi anim-in">
+          <div class="kpi-card" style="--kpi-accent: var(--grad-savings);">
+            <div class="kpi-label">Saved in Challenges</div>
+            <div class="kpi-value tabular text-success" id="ch-total-saved">₹0</div>
+            <div class="kpi-meta">7-day + 30-day combined</div>
+          </div>
+          <div class="kpi-card" style="--kpi-accent: var(--grad-purple-blue);">
+            <div class="kpi-label">Active Challenge Progress</div>
+            <div class="kpi-value tabular" id="ch-progress-text">0 / 7</div>
+            <div class="kpi-meta" id="ch-pct-meta">0% completed</div>
+          </div>
+          <div class="kpi-card" style="--kpi-accent: linear-gradient(135deg, #f59e0b, #f43f5e);">
+            <div class="kpi-label">Longest Streak</div>
+            <div class="kpi-value tabular" id="ch-streak">0 days</div>
+            <div class="kpi-meta">Keep checking in daily!</div>
+          </div>
+          <div class="kpi-card" style="--kpi-accent: var(--grad-wallet);">
+            <div class="kpi-label">Available Wallet</div>
+            <div class="kpi-value tabular" id="ch-wallet-bal">₹0</div>
+            <div class="kpi-meta">Used for daily check-ins</div>
+          </div>
+        </section>
+
+        <!-- Interactive Tracker Card -->
+        <section class="card anim-in delay-1">
+          <div class="card-header">
+            <div class="challenge-tabs" role="tablist">
+              <button class="challenge-tab active" data-tab="d7" role="tab">7-Day Sprint</button>
+              <button class="challenge-tab" data-tab="d30" role="tab">30-Day Habit</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <label for="ch-amount-input" style="font-size:0.82rem;font-weight:600;color:var(--text-secondary);">Daily Amount (₹):</label>
+              <input type="number" id="ch-amount-input" class="form-control tabular" style="width:95px;padding:7px 10px;" min="10" step="10" />
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-ch-save-amt">Update</button>
+            </div>
+          </div>
+
+          <div style="margin-bottom:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:0.86rem;font-weight:600;">
+              <span id="ch-banner-title">7-Day Savings Challenge</span>
+              <span class="tabular text-purple" id="ch-banner-goal">Target: ₹350</span>
+            </div>
+            <div class="progress-track lg">
+              <div class="progress-fill green shimmer" id="ch-progress-bar" style="width:0%;"></div>
+            </div>
+            <p class="text-muted" style="font-size:0.8rem;margin-top:8px;">
+              Tap any day tile below to mark it completed (moves the daily amount from your wallet balance into savings).
+            </p>
+          </div>
+
+          <div class="days-grid" id="ch-days-grid"></div>
+        </section>
+
+        <!-- Badges -->
+        <section class="card anim-in delay-2">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Challenge Achievement Badges</h3>
+              <p class="card-subtitle">Celebrate your saving consistency</p>
+            </div>
+            <span class="badge badge-purple" id="ch-badges-count">0 / 6 Earned</span>
+          </div>
+          <div class="achievement-grid" id="ch-badges-grid"></div>
+        </section>
+      </main>
+      <footer class="app-footer" id="pw-footer"></footer>
+    </div>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/challenges.js"></script>
+</body>
+</html>

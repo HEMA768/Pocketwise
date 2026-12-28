@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Income | PocketWise – Student Saving Wallet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="pw-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="pw-topbar"></header>
+      <main class="page-content stack-lg">
+        <!-- Summary Strip -->
+        <section class="grid-3 anim-in">
+          <div class="kpi-card" style="--kpi-accent: var(--grad-wallet);">
+            <div class="kpi-label">Current Wallet Balance</div>
+            <div class="kpi-value tabular" id="inc-wallet-bal">₹0</div>
+            <div class="kpi-meta">Updates automatically on deposit</div>
+          </div>
+          <div class="kpi-card" style="--kpi-accent: var(--grad-income);">
+            <div class="kpi-label">Income This Month</div>
+            <div class="kpi-value tabular text-success" id="inc-month-total">₹0</div>
+            <div class="kpi-meta">All credits in current month</div>
+          </div>
+          <div class="kpi-card" style="--kpi-accent: var(--grad-purple-blue);">
+            <div class="kpi-label">Monthly Pocket Money Target</div>
+            <div class="kpi-value tabular" id="inc-pocket-target">₹0</div>
+            <div class="kpi-meta"><a href="settings.html" class="card-link">Edit in Settings →</a></div>
+          </div>
+        </section>
+
+        <section class="grid-main-side anim-in delay-1">
+          <!-- Add Money Form -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Add Money to Wallet</h3>
+                <p class="card-subtitle">Log pocket money, scholarships, freelance gigs or cash gifts</p>
+              </div>
+              <button type="button" class="btn btn-soft-purple btn-sm" id="btn-fill-pocket">Quick Pocket Money</button>
+            </div>
+            <form id="income-form" class="stack-md" novalidate>
+              <div class="form-group" id="inc-amount-group">
+                <label class="form-label" for="inc-amount">Amount (₹)</label>
+                <div class="input-with-prefix">
+                  <span class="input-prefix">₹</span>
+                  <input type="number" id="inc-amount" class="form-control tabular" min="1" step="0.01" placeholder="Enter amount e.g. 2500" style="font-size:1.15rem;font-weight:700;" />
+                </div>
+                <span class="form-error">Please enter a valid positive amount.</span>
+                <div class="amount-chips mt-4" style="margin-top:8px;">
+                  <button type="button" class="chip" data-amt="500">+₹500</button>
+                  <button type="button" class="chip" data-amt="1000">+₹1,000</button>
+                  <button type="button" class="chip" data-amt="2000">+₹2,000</button>
+                  <button type="button" class="chip" data-amt="5000">+₹5,000</button>
+                  <button type="button" class="chip" data-amt="8000">+₹8,000</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Select Income Source</label>
+                <div class="source-grid" id="inc-source-grid"></div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group" id="inc-date-group">
+                  <label class="form-label" for="inc-date">Date</label>
+                  <input type="date" id="inc-date" class="form-control" />
+                  <span class="form-error">Please select a valid date.</span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="inc-desc">Description (Optional)</label>
+                  <input type="text" id="inc-desc" class="form-control" placeholder="e.g., Monthly allowance from Dad" />
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-success btn-block">Add Money to Wallet</button>
+            </form>
+          </div>
+
+          <!-- Recent Income History -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Income History</h3>
+                <p class="card-subtitle">All recorded credits in your wallet</p>
+              </div>
+              <span class="badge badge-green" id="inc-count-badge">0 entries</span>
+            </div>
+            <div class="tx-list" id="income-history"></div>
+          </div>
+        </section>
+      </main>
+      <footer class="app-footer" id="pw-footer"></footer>
+    </div>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/income.js"></script>
+</body>
+</html>

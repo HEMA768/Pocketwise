@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Wallet | PocketWise – Student Saving Wallet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="pw-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="pw-topbar"></header>
+      <main class="page-content stack-lg">
+        <!-- Virtual Card + Breakdown -->
+        <section class="grid-side-main anim-in">
+          <div class="wallet-card" style="min-height: 250px;">
+            <div class="wallet-card-top">
+              <div class="wallet-chip"></div>
+              <span class="wallet-badge">Digital Campus Card</span>
+            </div>
+            <div class="wallet-balance-block">
+              <div class="wallet-balance-label">Available Balance</div>
+              <div class="wallet-balance-amount tabular" id="wallet-avail">₹0</div>
+              <div style="font-size:0.8rem;opacity:0.86;margin-top:6px;">
+                Total Net Worth (Wallet + Savings): <strong class="tabular" id="wallet-networth">₹0</strong>
+              </div>
+            </div>
+            <div class="wallet-card-bottom">
+              <div>
+                <div class="wallet-holder-label">Student</div>
+                <div class="wallet-holder-name" id="wallet-holder">Student</div>
+              </div>
+              <div class="wallet-number">PW •••• 2026</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Wallet Breakdown</h3>
+                <p class="card-subtitle">How your money is distributed across PocketWise</p>
+              </div>
+              <a href="add-income.html" class="btn btn-success btn-sm">+ Add Money</a>
+            </div>
+            <div class="grid-2" style="gap:14px;">
+              <div class="budget-row">
+                <span class="kpi-label">Total Income Received</span>
+                <span class="kpi-value tabular text-success" id="wb-income" style="font-size:1.35rem;">₹0</span>
+              </div>
+              <div class="budget-row">
+                <span class="kpi-label">Total Expenses Spent</span>
+                <span class="kpi-value tabular text-danger" id="wb-expenses" style="font-size:1.35rem;">₹0</span>
+              </div>
+              <div class="budget-row">
+                <span class="kpi-label">Locked in Savings Goals</span>
+                <span class="kpi-value tabular text-purple" id="wb-goals" style="font-size:1.35rem;">₹0</span>
+              </div>
+              <div class="budget-row">
+                <span class="kpi-label">Piggy Bank + Challenges</span>
+                <span class="kpi-value tabular text-blue" id="wb-piggy-ch" style="font-size:1.35rem;">₹0</span>
+              </div>
+            </div>
+            <div class="quick-actions mt-4">
+              <a href="expenses.html?add=1" class="btn btn-secondary btn-sm">Log Daily Expense</a>
+              <a href="piggy-bank.html" class="btn btn-soft-purple btn-sm">Deposit to Piggy Bank</a>
+              <a href="goals.html" class="btn btn-secondary btn-sm">Fund a Goal</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Need or Want Checker -->
+        <section class="grid-main-side anim-in delay-1" id="need-want">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Need or Want Checker</h3>
+                <p class="card-subtitle">Pause before impulse buying — check if a purchase is really necessary</p>
+              </div>
+              <span class="badge badge-green" id="nw-total-badge">Saved: ₹0</span>
+            </div>
+            <form id="nw-form" class="stack-md" novalidate>
+              <div class="form-row">
+                <div class="form-group" id="nw-name-group">
+                  <label class="form-label" for="nw-name">Product / Item Name</label>
+                  <input type="text" id="nw-name" class="form-control" placeholder="e.g., Branded Hoodie, Scientific Calculator" />
+                  <span class="form-error">Please enter a product name.</span>
+                </div>
+                <div class="form-group" id="nw-price-group">
+                  <label class="form-label" for="nw-price">Price (₹)</label>
+                  <div class="input-with-prefix">
+                    <span class="input-prefix">₹</span>
+                    <input type="number" id="nw-price" class="form-control tabular" min="1" step="1" placeholder="e.g., 1200" />
+                  </div>
+                  <span class="form-error">Enter a valid positive price.</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Is this purchase truly necessary?</label>
+                <div class="quick-actions">
+                  <label class="chip" style="cursor:pointer;">
+                    <input type="radio" name="nw-necessary" value="yes" style="margin-right:6px;" /> Yes, it's essential (Need)
+                  </label>
+                  <label class="chip active" style="cursor:pointer;">
+                    <input type="radio" name="nw-necessary" value="no" checked style="margin-right:6px;" /> Not urgent (Want)
+                  </label>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Check Smart Suggestion</button>
+            </form>
+            <div id="nw-result"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Avoided Purchases</h3>
+                <p class="card-subtitle">Money you smartly chose to keep</p>
+              </div>
+            </div>
+            <div class="tx-list" id="nw-history"></div>
+          </div>
+        </section>
+
+        <!-- Smart Alerts Overview -->
+        <section class="card anim-in delay-2">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Smart Alerts & Insights</h3>
+              <p class="card-subtitle">Automatic warnings for low balance, overspending and completed goals</p>
+            </div>
+          </div>
+          <div class="stack-sm" id="wallet-alerts-list"></div>
+        </section>
+      </main>
+      <footer class="app-footer" id="pw-footer"></footer>
+    </div>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/wallet.js"></script>
+</body>
+</html>

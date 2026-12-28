@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker | PocketWise – Student Saving Wallet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="pw-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="pw-topbar"></header>
+      <main class="page-content stack-lg">
+        <!-- Quick Summary -->
+        <section class="grid-3 anim-in">
+          <div class="kpi-card" style="--kpi-accent: var(--grad-expense);">
+            <div class="kpi-label">Spent This Month</div>
+            <div class="kpi-value tabular text-danger" id="exp-month-total">₹0</div>
+            <div class="kpi-meta" id="exp-budget-status">Against monthly budget</div>
+          </div>
+          <div class="kpi-card" style="--kpi-accent: var(--grad-wallet);">
+            <div class="kpi-label">Filtered Total</div>
+            <div class="kpi-value tabular" id="exp-filtered-total">₹0</div>
+            <div class="kpi-meta" id="exp-filtered-count">0 expense records</div>
+          </div>
+          <div class="kpi-card" style="--kpi-accent: linear-gradient(135deg, #f59e0b, #f43f5e);">
+            <div class="kpi-label">Top Category (This Month)</div>
+            <div class="kpi-value" id="exp-top-cat" style="font-size:1.3rem;">—</div>
+            <div class="kpi-meta" id="exp-top-cat-amt">₹0 spent</div>
+          </div>
+        </section>
+
+        <!-- Add Expense Card -->
+        <section class="card anim-in delay-1" id="add-expense-card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Add Daily Expense</h3>
+              <p class="card-subtitle">Track food, travel, shopping, recharge, education, entertainment & more</p>
+            </div>
+            <a href="wallet.html#need-want" class="btn btn-secondary btn-sm">Check Need vs Want</a>
+          </div>
+          <form id="expense-form" class="stack-md" novalidate>
+            <div class="form-row">
+              <div class="form-group" id="exp-amount-group">
+                <label class="form-label" for="exp-amount">Amount (₹)</label>
+                <div class="input-with-prefix">
+                  <span class="input-prefix">₹</span>
+                  <input type="number" id="exp-amount" class="form-control tabular" min="1" step="0.01" placeholder="e.g., 180" />
+                </div>
+                <span class="form-error">Enter a valid positive amount.</span>
+              </div>
+              <div class="form-group" id="exp-date-group">
+                <label class="form-label" for="exp-date">Date</label>
+                <input type="date" id="exp-date" class="form-control" />
+                <span class="form-error">Choose a valid date.</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Select Category</label>
+              <div class="source-grid" id="exp-category-grid"></div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" id="exp-desc-group">
+                <label class="form-label" for="exp-desc">Description</label>
+                <input type="text" id="exp-desc" class="form-control" placeholder="e.g., Hostel canteen lunch" />
+                <span class="form-error">Please add a short description.</span>
+              </div>
+              <div class="form-group" style="justify-content:flex-end;">
+                <button type="submit" class="btn btn-primary" style="height:46px;">Save Expense</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- Expense List with Filters -->
+        <section class="card anim-in delay-2">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">All Expenses</h3>
+              <p class="card-subtitle">Search, filter, edit or delete your recorded expenses</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-csv">Export CSV</button>
+          </div>
+
+          <div class="filter-bar mb-4">
+            <input type="search" id="exp-search" class="form-control search-input" placeholder="Search description..." />
+            <select id="exp-filter-cat" class="form-control">
+              <option value="all">All Categories</option>
+            </select>
+            <select id="exp-filter-month" class="form-control">
+              <option value="all">All Months</option>
+            </select>
+            <select id="exp-sort" class="form-control">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="highest">Highest Amount</option>
+              <option value="lowest">Lowest Amount</option>
+            </select>
+          </div>
+
+          <div class="table-wrap" id="exp-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Expense</th>
+                  <th>Category</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="exp-tbody"></tbody>
+            </table>
+          </div>
+          <div id="exp-empty"></div>
+        </section>
+      </main>
+      <footer class="app-footer" id="pw-footer"></footer>
+    </div>
+  </div>
+
+  <!-- Edit Expense Modal -->
+  <div class="modal-backdrop" id="edit-expense-modal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit Expense</h3>
+        <button class="icon-btn" style="width:32px;height:32px;" id="edit-exp-close">✕</button>
+      </div>
+      <form id="edit-expense-form">
+        <div class="modal-body stack-md">
+          <input type="hidden" id="edit-exp-id" />
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="edit-exp-amount">Amount (₹)</label>
+              <input type="number" id="edit-exp-amount" class="form-control tabular" min="1" step="0.01" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="edit-exp-date">Date</label>
+              <input type="date" id="edit-exp-date" class="form-control" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-exp-category">Category</label>
+            <select id="edit-exp-category" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-exp-desc">Description</label>
+            <input type="text" id="edit-exp-desc" class="form-control" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="edit-exp-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/expenses.js"></script>
+</body>
+</html>

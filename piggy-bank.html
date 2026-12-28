@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Piggy Bank | PocketWise – Student Saving Wallet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="pw-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="pw-topbar"></header>
+      <main class="page-content stack-lg">
+        <section class="grid-side-main anim-in">
+          <!-- Interactive Digital Piggy Bank -->
+          <div class="piggy-stage" id="piggy-stage">
+            <div class="piggy-svg-wrap float-gentle" id="piggy-svg-wrap">
+              <!-- Stylized SVG Piggy Bank with dynamic fill -->
+              <svg viewBox="0 0 220 190" width="210" height="190" aria-label="Virtual Piggy Bank">
+                <defs>
+                  <linearGradient id="piggyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#7c3aed"/>
+                    <stop offset="55%" stop-color="#2563eb"/>
+                    <stop offset="100%" stop-color="#10b981"/>
+                  </linearGradient>
+                  <linearGradient id="piggyFillGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                    <stop offset="0%" stop-color="#10b981"/>
+                    <stop offset="100%" stop-color="#34d399"/>
+                  </linearGradient>
+                  <clipPath id="piggyBodyClip">
+                    <ellipse cx="108" cy="108" rx="64" ry="50"/>
+                  </clipPath>
+                </defs>
+                <!-- Shadow -->
+                <ellipse cx="108" cy="172" rx="62" ry="9" fill="rgba(15,23,42,0.12)"/>
+                <!-- Tail -->
+                <path d="M44 102 C28 96, 28 118, 42 114 C50 112, 46 122, 34 124" stroke="#6d28d9" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <!-- Legs -->
+                <rect x="72" y="142" width="18" height="26" rx="7" fill="#5b21b6"/>
+                <rect x="128" y="142" width="18" height="26" rx="7" fill="#059669"/>
+                <!-- Ear -->
+                <path d="M138 66 L152 44 L162 72 Z" fill="#2563eb"/>
+                <!-- Body Base -->
+                <ellipse cx="108" cy="108" rx="64" ry="50" fill="url(#piggyGrad)"/>
+                <!-- Dynamic Savings Fill -->
+                <rect id="piggy-fill-rect" x="40" y="158" width="140" height="0" fill="url(#piggyFillGrad)" opacity="0.45" clip-path="url(#piggyBodyClip)"/>
+                <!-- Body Gloss -->
+                <ellipse cx="98" cy="76" rx="34" ry="11" fill="rgba(255,255,255,0.2)"/>
+                <!-- Coin Slot -->
+                <rect x="92" y="55" width="32" height="7" rx="3.5" fill="#1e1b4b"/>
+                <!-- Snout -->
+                <ellipse cx="174" cy="112" rx="16" ry="14" fill="#10b981" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+                <circle cx="170" cy="110" r="2.8" fill="#064e3b"/>
+                <circle cx="179" cy="110" r="2.8" fill="#064e3b"/>
+                <!-- Eye -->
+                <circle cx="146" cy="94" r="5" fill="#0f172a"/>
+                <circle cx="148" cy="92" r="1.8" fill="#ffffff"/>
+                <!-- Rupee Emblem -->
+                <text x="108" y="119" text-anchor="middle" fill="#ffffff" font-size="34" font-weight="800" font-family="Plus Jakarta Sans, sans-serif" opacity="0.92">₹</text>
+              </svg>
+            </div>
+            <div style="font-size:0.82rem;font-weight:600;color:var(--text-muted);margin-top:8px;">Saved in Piggy Bank</div>
+            <div class="piggy-amount tabular" id="piggy-balance">₹0</div>
+            <div style="width:100%;max-width:290px;margin-top:12px;">
+              <div class="progress-track lg">
+                <div class="progress-fill green shimmer" id="piggy-progress-bar" style="width:0%;"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--text-muted);margin-top:6px;">
+                <span id="piggy-pct-label">0% filled</span>
+                <span id="piggy-target-label">Target: ₹5,000</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="card stack-md">
+            <div class="card-header" style="margin-bottom:0;">
+              <div>
+                <h3 class="card-title">Deposit or Withdraw</h3>
+                <p class="card-subtitle">Available wallet balance: <strong class="tabular text-purple" id="piggy-wallet-avail">₹0</strong></p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-piggy-target">Edit Target</button>
+            </div>
+
+            <form id="piggy-form" class="stack-md" novalidate>
+              <div class="form-group" id="pb-amount-group">
+                <label class="form-label" for="pb-amount">Amount (₹)</label>
+                <div class="input-with-prefix">
+                  <span class="input-prefix">₹</span>
+                  <input type="number" id="pb-amount" class="form-control tabular" min="1" step="1" placeholder="e.g., 200" />
+                </div>
+                <span class="form-error" id="pb-amount-err">Enter a valid positive amount.</span>
+                <div class="amount-chips" style="margin-top:8px;">
+                  <button type="button" class="chip" data-pb="50">₹50</button>
+                  <button type="button" class="chip" data-pb="100">₹100</button>
+                  <button type="button" class="chip" data-pb="250">₹250</button>
+                  <button type="button" class="chip" data-pb="500">₹500</button>
+                  <button type="button" class="chip" data-pb="1000">₹1,000</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pb-note">Note (Optional)</label>
+                <input type="text" id="pb-note" class="form-control" placeholder="e.g., Skipped online food order" />
+              </div>
+              <div class="form-row">
+                <button type="button" class="btn btn-success" id="btn-pb-deposit">Drop Coin (Deposit)</button>
+                <button type="button" class="btn btn-secondary" id="btn-pb-withdraw">Withdraw to Wallet</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Savings Achievements -->
+        <section class="card anim-in delay-1">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Savings Achievements</h3>
+              <p class="card-subtitle">Unlock badges as your Piggy Bank grows</p>
+            </div>
+            <span class="badge badge-green" id="pb-badge-count">0 / 6 Unlocked</span>
+          </div>
+          <div class="achievement-grid" id="piggy-achievements"></div>
+        </section>
+
+        <!-- Piggy Bank Activity -->
+        <section class="card anim-in delay-2">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Piggy Bank History</h3>
+              <p class="card-subtitle">Every coin dropped and withdrawn</p>
+            </div>
+          </div>
+          <div class="tx-list" id="piggy-history"></div>
+        </section>
+      </main>
+      <footer class="app-footer" id="pw-footer"></footer>
+    </div>
+  </div>
+
+  <!-- Target Modal -->
+  <div class="modal-backdrop" id="pb-target-modal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Set Piggy Bank Target</h3>
+        <button class="icon-btn" style="width:32px;height:32px;" id="pb-target-close">✕</button>
+      </div>
+      <form id="pb-target-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="pb-target-input">Target Amount (₹)</label>
+            <div class="input-with-prefix">
+              <span class="input-prefix">₹</span>
+              <input type="number" id="pb-target-input" class="form-control tabular" min="100" step="100" required />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="pb-target-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Update Target</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/piggy-bank.js"></script>
+</body>
+</html>

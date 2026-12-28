@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget Planner | PocketWise – Student Saving Wallet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="pw-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="pw-topbar"></header>
+      <main class="page-content stack-lg">
+        <!-- Overspending Alert Area -->
+        <div id="budget-alerts" class="stack-sm"></div>
+
+        <!-- Budget KPIs -->
+        <section class="grid-kpi anim-in">
+          <div class="kpi-card" style="--kpi-accent: var(--grad-purple-blue);">
+            <div class="kpi-label">Monthly Budget</div>
+            <div class="kpi-value tabular" id="bgt-monthly">₹0</div>
+            <div class="kpi-meta">Target cap for this month</div>
+          </div>
+          <div class="kpi-card" style="--kpi-accent: var(--grad-expense);">
+            <div class="kpi-label">Spent So Far</div>
+            <div class="kpi-value tabular text-danger" id="bgt-spent">₹0</div>
+            <div class="kpi-meta" id="bgt-pct-meta">0% of budget used</div>
+          </div>
+          <div class="kpi-card" style="--kpi-accent: var(--grad-income);">
+            <div class="kpi-label">Remaining Budget</div>
+            <div class="kpi-value tabular" id="bgt-remaining">₹0</div>
+            <div class="kpi-meta" id="bgt-days-meta">0 days left in month</div>
+          </div>
+          <div class="kpi-card" style="--kpi-accent: var(--grad-savings);">
+            <div class="kpi-label">Daily Allowance</div>
+            <div class="kpi-value tabular text-blue" id="bgt-daily">₹0</div>
+            <div class="kpi-meta">Safe spend per day</div>
+          </div>
+        </section>
+
+        <!-- Overall Monthly Budget Editor -->
+        <section class="card anim-in delay-1">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Monthly Budget Overview</h3>
+              <p class="card-subtitle">Set your overall monthly spending cap and track it in real time</p>
+            </div>
+            <span class="badge badge-purple" id="bgt-status-badge">On Track</span>
+          </div>
+          <div class="progress-track lg mb-4">
+            <div class="progress-fill purple shimmer" id="bgt-overall-bar" style="width:0%;"></div>
+          </div>
+          <form id="bgt-overall-form" class="filter-bar" style="align-items:flex-end;">
+            <div class="form-group" style="flex:1;min-width:220px;">
+              <label class="form-label" for="bgt-monthly-input">Monthly Spending Limit (₹)</label>
+              <div class="input-with-prefix">
+                <span class="input-prefix">₹</span>
+                <input type="number" id="bgt-monthly-input" class="form-control tabular" min="0" step="100" style="width:100%;" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="height:44px;">Update Monthly Budget</button>
+          </form>
+        </section>
+
+        <!-- Category-Wise Spending Limits -->
+        <section class="card anim-in delay-2">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Category-Wise Spending Limits</h3>
+              <p class="card-subtitle">Adjust monthly caps per category — get warned instantly if you exceed them</p>
+            </div>
+            <button type="button" class="btn btn-success btn-sm" id="btn-save-cat-limits">Save All Limits</button>
+          </div>
+          <div class="grid-2" id="bgt-categories-grid" style="gap:14px;"></div>
+        </section>
+      </main>
+      <footer class="app-footer" id="pw-footer"></footer>
+    </div>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/budget.js"></script>
+</body>
+</html>

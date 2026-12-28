@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports & Analytics | PocketWise – Student Saving Wallet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="pw-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="pw-topbar"></header>
+      <main class="page-content stack-lg">
+        <!-- Insight KPIs -->
+        <section class="grid-kpi anim-in">
+          <div class="kpi-card" style="--kpi-accent: var(--grad-expense);">
+            <div class="kpi-label">Highest Spending Category</div>
+            <div class="kpi-value" id="an-top-cat" style="font-size:1.3rem;">—</div>
+            <div class="kpi-meta" id="an-top-cat-meta">This month</div>
+          </div>
+          <div class="kpi-card" style="--kpi-accent: var(--grad-purple-blue);">
+            <div class="kpi-label">Weekly Spending (7 Days)</div>
+            <div class="kpi-value tabular" id="an-weekly-total">₹0</div>
+            <div class="kpi-meta" id="an-weekly-avg">Avg ₹0 / day</div>
+          </div>
+          <div class="kpi-card" style="--kpi-accent: var(--grad-income);">
+            <div class="kpi-label">Monthly Net Cash Flow</div>
+            <div class="kpi-value tabular" id="an-monthly-savings">₹0</div>
+            <div class="kpi-meta">Income minus expenses (this month)</div>
+          </div>
+          <div class="kpi-card" style="--kpi-accent: var(--grad-savings);">
+            <div class="kpi-label">Savings Rate</div>
+            <div class="kpi-value tabular text-success" id="an-savings-rate">0%</div>
+            <div class="kpi-meta">Share of monthly income kept</div>
+          </div>
+        </section>
+
+        <!-- Pie & Monthly Bar Chart -->
+        <section class="grid-2 anim-in delay-1">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Category Expense Pie Chart</h3>
+                <p class="card-subtitle">Interactive distribution of your spending this month</p>
+              </div>
+              <select id="an-pie-scope" class="form-control" style="width:auto;padding:6px 10px;font-size:0.8rem;">
+                <option value="month">This Month</option>
+                <option value="all">All Time</option>
+              </select>
+            </div>
+            <div class="chart-box">
+              <canvas id="an-pie-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Monthly Income vs Expenses</h3>
+                <p class="card-subtitle">6-month comparison in ₹</p>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="an-monthly-bar"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- Weekly Spending Report -->
+        <section class="grid-main-side anim-in delay-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Weekly Spending Report (Last 7 Days)</h3>
+                <p class="card-subtitle">Daily spending trend to spot weekend spikes</p>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="an-weekly-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Monthly Savings Report</h3>
+                <p class="card-subtitle">Income, expenses & savings summary per month</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" style="min-width:100%;">
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>Income</th>
+                    <th>Spent</th>
+                    <th style="text-align:right;">Saved</th>
+                  </tr>
+                </thead>
+                <tbody id="an-savings-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="app-footer" id="pw-footer"></footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>

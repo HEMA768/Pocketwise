@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savings Goals | PocketWise – Student Saving Wallet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="pw-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="pw-topbar"></header>
+      <main class="page-content stack-lg">
+        <!-- Summary Strip -->
+        <section class="grid-3 anim-in">
+          <div class="kpi-card" style="--kpi-accent: var(--grad-savings);">
+            <div class="kpi-label">Total Saved in Goals</div>
+            <div class="kpi-value tabular text-success" id="goals-total-saved">₹0</div>
+            <div class="kpi-meta" id="goals-count-meta">0 active goals</div>
+          </div>
+          <div class="kpi-card" style="--kpi-accent: var(--grad-purple-blue);">
+            <div class="kpi-label">Combined Target</div>
+            <div class="kpi-value tabular" id="goals-total-target">₹0</div>
+            <div class="kpi-meta" id="goals-remaining-meta">₹0 remaining</div>
+          </div>
+          <div class="kpi-card" style="--kpi-accent: var(--grad-wallet);">
+            <div class="kpi-label">Available Wallet Balance</div>
+            <div class="kpi-value tabular" id="goals-wallet-bal">₹0</div>
+            <div class="kpi-meta">Ready to allocate toward goals</div>
+          </div>
+        </section>
+
+        <!-- Create Goal Card -->
+        <section class="card anim-in delay-1">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Create a New Savings Goal</h3>
+              <p class="card-subtitle">Save for a laptop, smartphone, bike, trip or custom target</p>
+            </div>
+          </div>
+
+          <div class="amount-chips mb-4" id="goal-presets"></div>
+
+          <form id="goal-form" class="form-row" style="grid-template-columns: 1.4fr 1fr auto; align-items:end;" novalidate>
+            <div class="form-group" id="goal-name-group">
+              <label class="form-label" for="goal-name">Goal Name</label>
+              <input type="text" id="goal-name" class="form-control" placeholder="e.g., New Coding Laptop" />
+              <span class="form-error">Enter a goal name.</span>
+            </div>
+            <div class="form-group" id="goal-target-group">
+              <label class="form-label" for="goal-target">Target Amount (₹)</label>
+              <div class="input-with-prefix">
+                <span class="input-prefix">₹</span>
+                <input type="number" id="goal-target" class="form-control tabular" min="100" step="100" placeholder="e.g., 55000" />
+              </div>
+              <span class="form-error">Target must be at least ₹100.</span>
+            </div>
+            <button type="submit" class="btn btn-primary" style="height:46px;">Create Goal</button>
+          </form>
+        </section>
+
+        <!-- Goals Grid -->
+        <section class="anim-in delay-2">
+          <div class="grid-3" id="goals-grid"></div>
+          <div id="goals-empty"></div>
+        </section>
+      </main>
+      <footer class="app-footer" id="pw-footer"></footer>
+    </div>
+  </div>
+
+  <!-- Add Savings Modal -->
+  <div class="modal-backdrop" id="fund-goal-modal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="fund-goal-title">Add Savings</h3>
+        <button class="icon-btn" style="width:32px;height:32px;" id="fund-goal-close">✕</button>
+      </div>
+      <form id="fund-goal-form" novalidate>
+        <div class="modal-body stack-md">
+          <input type="hidden" id="fund-goal-id" />
+          <div class="alert-banner info" id="fund-goal-info"></div>
+          <div class="form-group" id="fund-amount-group">
+            <label class="form-label" for="fund-amount">Amount to Add (₹)</label>
+            <div class="input-with-prefix">
+              <span class="input-prefix">₹</span>
+              <input type="number" id="fund-amount" class="form-control tabular" min="1" step="1" placeholder="e.g., 500" />
+            </div>
+            <span class="form-error" id="fund-amount-err">Enter a valid amount.</span>
+            <div class="amount-chips" style="margin-top:8px;">
+              <button type="button" class="chip" data-fund="200">+₹200</button>
+              <button type="button" class="chip" data-fund="500">+₹500</button>
+              <button type="button" class="chip" data-fund="1000">+₹1,000</button>
+              <button type="button" class="chip" data-fund="2000">+₹2,000</button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="fund-goal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-success">Add to Goal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/goals.js"></script>
+</body>
+</html>
