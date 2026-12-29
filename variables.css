@@ -1,0 +1,195 @@
+/* ==========================================================================
+   PocketWise Design Tokens — Purple, Blue & Green Student Wallet Theme
+   ========================================================================== */
+
+:root {
+  /* Brand Palette */
+  --purple-50: #f5f3ff;
+  --purple-100: #ede9fe;
+  --purple-500: #7c3aed;
+  --purple-600: #6d28d9;
+  --purple-700: #5b21b6;
+
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+
+  --green-50: #ecfdf5;
+  --green-100: #d1fae5;
+  --green-500: #10b981;
+  --green-600: #059669;
+  --green-700: #047857;
+
+  --cyan-500: #06b6d4;
+  --amber-50: #fffbeb;
+  --amber-500: #f59e0b;
+  --amber-600: #d97706;
+  --rose-50: #fff1f2;
+  --rose-500: #f43f5e;
+  --rose-600: #e11d48;
+
+  /* Semantic Brand Gradients */
+  --grad-primary: linear-gradient(135deg, #6d28d9 0%, #2563eb 100%);
+  --grad-wallet: linear-gradient(135deg, #5b21b6 0%, #2563eb 52%, #10b981 100%);
+  --grad-income: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  --grad-expense: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+  --grad-savings: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+  --grad-purple-blue: linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%);
+  --grad-blue-green: linear-gradient(135deg, #2563eb 0%, #10b981 100%);
+  --grad-soft-hero: linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(37, 99, 235, 0.08) 50%, rgba(16, 185, 129, 0.08) 100%);
+
+  /* Light Surface Tokens */
+  --bg-body: #f4f6fb;
+  --bg-sidebar: #ffffff;
+  --bg-topbar: rgba(255, 255, 255, 0.86);
+  --bg-card: #ffffff;
+  --bg-card-subtle: #f8fafc;
+  --bg-input: #f8fafc;
+  --bg-hover: #f1f5f9;
+  --bg-modal: #ffffff;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  --border-color: #e6ebf2;
+  --border-strong: #cbd5e1;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 20px 44px -10px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(15, 23, 42, 0.05);
+  --shadow-glow-purple: 0 12px 28px -6px rgba(109, 40, 217, 0.35);
+  --shadow-glow-green: 0 12px 28px -6px rgba(16, 185, 129, 0.3);
+  --shadow-glow-blue: 0 12px 28px -6px rgba(37, 99, 235, 0.3);
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Layout */
+  --sidebar-width: 268px;
+  --topbar-height: 74px;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+
+  /* Transitions */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 160ms var(--ease);
+  --transition: 240ms var(--ease);
+  --transition-slow: 420ms var(--ease);
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+  --bg-body: #0a101d;
+  --bg-sidebar: #0f172a;
+  --bg-topbar: rgba(15, 23, 42, 0.85);
+  --bg-card: #141e33;
+  --bg-card-subtle: #19253d;
+  --bg-input: #0f172a;
+  --bg-hover: #1e2c48;
+  --bg-modal: #141e33;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-inverse: #ffffff;
+
+  --border-color: #23324f;
+  --border-strong: #33476b;
+
+  --purple-50: rgba(124, 58, 237, 0.16);
+  --purple-100: rgba(124, 58, 237, 0.24);
+  --blue-50: rgba(59, 130, 246, 0.16);
+  --blue-100: rgba(59, 130, 246, 0.24);
+  --green-50: rgba(16, 185, 129, 0.16);
+  --green-100: rgba(16, 185, 129, 0.24);
+  --amber-50: rgba(245, 158, 11, 0.16);
+  --rose-50: rgba(244, 63, 94, 0.16);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 28px -6px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
+
+  --grad-soft-hero: linear-gradient(135deg, rgba(124, 58, 237, 0.16) 0%, rgba(37, 99, 235, 0.14) 50%, rgba(16, 185, 129, 0.14) 100%);
+}
+
+/* Global Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-body);
+  color: var(--text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background var(--transition), color var(--transition);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+img, svg {
+  display: block;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-muted { color: var(--text-muted); }
+.text-secondary { color: var(--text-secondary); }
+.text-success { color: var(--green-600); }
+.text-danger { color: var(--rose-600); }
+.text-warning { color: var(--amber-600); }
+.text-purple { color: var(--purple-500); }
+.text-blue { color: var(--blue-600); }
+
+[data-theme="dark"] .text-success { color: #34d399; }
+[data-theme="dark"] .text-danger { color: #fb7185; }
+[data-theme="dark"] .text-warning { color: #fbbf24; }
+[data-theme="dark"] .text-purple { color: #a78bfa; }
+[data-theme="dark"] .text-blue { color: #60a5fa; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

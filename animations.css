@@ -1,0 +1,109 @@
+/* ==========================================================================
+   PocketWise Animations — Smooth micro-interactions & keyframes
+   ========================================================================== */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes progressShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes coinDropAnim {
+  0% {
+    transform: translateY(-30px) scale(0.8) rotate(0deg);
+    opacity: 0;
+  }
+  20% { opacity: 1; }
+  75% {
+    transform: translateY(62px) scale(1.05) rotate(360deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(82px) scale(0.5) rotate(420deg);
+    opacity: 0;
+  }
+}
+
+@keyframes piggyBounce {
+  0%, 100% { transform: scale(1) translateY(0); }
+  35% { transform: scale(1.07, 0.94) translateY(4px); }
+  65% { transform: scale(0.97, 1.04) translateY(-6px); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.anim-in {
+  animation: fadeSlideUp 0.28s var(--ease) both;
+}
+
+.delay-1 { animation-delay: 0.03s; }
+.delay-2 { animation-delay: 0.06s; }
+.delay-3 { animation-delay: 0.09s; }
+.delay-4 { animation-delay: 0.12s; }
+
+.piggy-bounce {
+  animation: piggyBounce 0.55s var(--ease);
+}
+
+.float-gentle {
+  animation: floatSlow 4.2s ease-in-out infinite;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
